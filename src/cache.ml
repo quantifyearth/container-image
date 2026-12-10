@@ -72,42 +72,42 @@ let if_exists t ?size ?(then_ = Fun.id) ?(else_ = Fun.id) file =
       then_ ()
 
 module Blob = struct
-  let file t digest =
+  let path t digest =
     let algo = Digest.string_of_algorithm (Digest.algorithm digest) in
     let hash = Digest.encoded_hash digest in
     Eio.Path.(t.root / "blobs" / algo / hash)
 
   let if_exists t ~size ?then_ ?else_ digest =
-    if_exists t ~size ?then_ ?else_ (file t digest)
+    if_exists t ~size ?then_ ?else_ (path t digest)
 
   let add_fd t digest body =
     Eio.Switch.run @@ fun sw ->
-    let file = file t digest in
-    mkdir_parent file;
-    let dst = Eio.Path.open_out ~sw ~create:(`Exclusive 0o644) file in
+    let path = path t digest in
+    mkdir_parent path;
+    let dst = Eio.Path.open_out ~sw ~create:(`Exclusive 0o644) path in
     Flow.copy body dst
 
   let add_string t digest body =
     Eio.Switch.run @@ fun sw ->
-    let file = file t digest in
-    mkdir_parent file;
-    let dst = Eio.Path.open_out ~sw ~create:(`Exclusive 0o644) file in
+    let path = path t digest in
+    mkdir_parent path;
+    let dst = Eio.Path.open_out ~sw ~create:(`Exclusive 0o644) path in
     let body = Eio.Flow.string_source body in
     try
       Eio.Flow.copy body dst;
       Eio.Flow.close dst
     with e ->
       Eio.Flow.close dst;
-      Eio.Path.unlink file;
+      Eio.Path.unlink path;
       raise e
 
   let get_string t digest =
-    let file = file t digest in
-    Eio.Path.with_open_in file Eio.Flow.read_all
+    let path = path t digest in
+    Eio.Path.with_open_in path Eio.Flow.read_all
 
   let get_fd ~sw t digest =
-    let file = file t digest in
-    Eio.Path.open_in ~sw file
+    let path = path t digest in
+    Eio.Path.open_in ~sw path
 end
 
 module Manifest = struct

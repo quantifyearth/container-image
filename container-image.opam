@@ -10,11 +10,12 @@ build: [
  ["dune" "runtest" "-p" name "-j" jobs] {with-test}
 ]
 depends: [
-  "ocaml"   {>= "5.00.0"}
+  "ocaml"
   "dune"    {>= "3.8.0"}
   "yojson"
   "ppx_deriving_yojson"
   "digestif"
+  "ca-certs"
   "decompress"
   "base64"
   "cmdliner"
@@ -27,7 +28,7 @@ depends: [
   "progress"
   "tls-eio"
   "eio" {>= "0.13"}
-  "tar-eio"
+  "tar-eio" {>= "3.5.0"}
   "eio_main"
   "xdg"
   "printbox"
@@ -35,5 +36,4 @@ depends: [
   "bos"
   "alcotest" {with-test}
 ]
-
 synopsis: "Tools to manage OCI and Docker images"
