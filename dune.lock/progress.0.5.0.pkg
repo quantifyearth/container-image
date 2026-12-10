@@ -16,4 +16,4 @@
   (url
    https://github.com/craigfe/progress/releases/download/0.5.0/progress-0.5.0.tbz)
   (checksum
-   sha256=7f87f0597363928c45ba859ae5a1430f6aa3c29e251ff1a53cf786ed0e045961)))
+   sha512=45dee4fe2ae0b7fc3ca675f6e854d738873eb608ef9155ea5d7edac4639c183ae1f512847a1b43bdfc1f4c459e7d5b44d03ee809455797e680f890b33d531367)))

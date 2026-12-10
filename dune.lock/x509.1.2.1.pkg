@@ -1,0 +1,34 @@
+(version 1.2.1)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (when %{pkg-self:dev} (run dune subst))
+     (run dune build -p %{pkg-self:name} -j %{jobs}))))))
+
+(depends
+ (all_platforms
+  (ocaml
+   dune
+   asn1-combinators
+   ptime
+   base64
+   mirage-crypto
+   mirage-crypto-pk
+   mirage-crypto-ec
+   mirage-crypto-rng
+   fmt
+   gmap
+   domain-name
+   logs
+   kdf
+   ohex
+   ipaddr)))
+
+(source
+ (fetch
+  (url
+   https://github.com/mirleft/ocaml-x509/releases/download/v1.2.1/x509-1.2.1.tbz)
+  (checksum
+   sha512=d1463fa11aebde0957cf282e9c71f29ec110e114d53827e0352ba9526b2e884e30c714c72e30de65707c1bc92ae329a4301c8763cff49a6f880e5702177cdc1a)))

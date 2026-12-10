@@ -1,0 +1,19 @@
+(version 0.4.0)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (when %{pkg-self:dev} (run dune subst))
+     (run dune build -p %{pkg-self:name} -j %{jobs}))))))
+
+(depends
+ (all_platforms
+  (ocaml dune ptime)))
+
+(source
+ (fetch
+  (url
+   https://github.com/mirleft/ocaml-asn1-combinators/releases/download/v0.4.0/asn1-combinators-0.4.0.tbz)
+  (checksum
+   sha512=69cd207191edcf243ee7fa2c7d532d92e656734a76235ac78520e6919e45b7848788b371fd77328593d04994309857b0f5cf83bbb44c1668a2acefe102c764c8)))

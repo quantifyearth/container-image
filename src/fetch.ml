@@ -26,8 +26,8 @@ module API = struct
     let headers =
       Cohttp.Header.of_list
       @@ (match token with
-         | Some token -> [ ("Authorization", "Bearer " ^ token) ]
-         | None -> [])
+        | Some token -> [ ("Authorization", "Bearer " ^ token) ]
+        | None -> [])
       @ List.map (fun m -> ("Accept", Media_type.to_string m)) accept
     in
     let resp, body =
@@ -242,7 +242,7 @@ let fetch ?(show_progress = true) ?platform ~cache ~client ~domain_mgr:_
     match (username, password) with
     | None, _ -> None
     | Some u, Some p -> Some { API.username = u; password = p }
-    | Some u, _ ->
+    | Some u, None ->
         Fmt.invalid_arg
           "missing credentials for user %s. Use `-p' or set IMAGE_TOKEN." u
   in

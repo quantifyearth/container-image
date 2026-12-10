@@ -16,7 +16,13 @@ module Blob : sig
     unit
 
   val add_fd : t -> Digest.t -> Eio.Flow.source_ty Flow.t -> unit
+
   val get_fd : sw:Eio.Switch.t -> t -> Digest.t -> Eio.File.ro_ty Eio.Resource.t
+  (** [get_fd ~sw blob digest] is the open read-only file for [blob]. *)
+
+  val path : t -> Digest.t -> Eio.Fs.dir_ty Eio.Path.t
+  (** [path blob digest] is the file path to the blob. *)
+
   val add_string : t -> Digest.t -> string -> unit
   val get_string : t -> Digest.t -> string
 end
