@@ -65,8 +65,11 @@ let setup =
     $ style_renderer
     $ Logs_cli.level ())
 
-let null_auth ?ip:_ ~host:_ _ =
-  Ok None (* Warning: use a real authenticator in your code! *)
+let authenticator =
+  match Ca_certs.authenticator () with
+  | Ok x -> x
+  | Error (`Msg m) ->
+      Fmt.failwith "Failed to create system store X509 authenticator: %s" m
 
 let https ~authenticator =
   let tls_config =
@@ -95,7 +98,7 @@ let fetch () all_tags platform image username password no_progress =
   Eio_main.run @@ fun env ->
   let client =
     Cohttp_eio.Client.make
-      ~https:(Some (https ~authenticator:null_auth))
+      ~https:(Some (https ~authenticator))
       (Eio.Stdenv.net env)
   in
   let cache = cache env in

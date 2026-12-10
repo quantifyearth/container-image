@@ -9,6 +9,7 @@
   eio_main
   xdg
   cmdliner
+  ca-certs
   logs
   logs.cli
   dune-build-info
